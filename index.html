@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهاراتي</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #74b9ff 50%, #a29bfe 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        body.dark-mode { background: linear-gradient(135deg, #2d3436 0%, #0984e3 50%, #6c5ce7 100%); }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .dark-mode .header { background: rgba(45,52,54,0.95); color: #fff; }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 50%, #00b894 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-icon { font-size: 50px; animation: rotate 4s ease-in-out infinite; }
+        
+        @keyframes rotate { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
+        
+        .controls { display: flex; gap: 12px; }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #fd79a8 0%, #a29bfe 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(253,121,168,0.3);
+        }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(253,121,168,0.5); }
+        .btn-secondary { background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%); }
+        .back-btn { background: linear-gradient(135deg, #636e72 0%, #2d3436 100%); margin-bottom: 20px; }
+        
+        .home-screen { display: block; }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease;
+        }
+        
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .welcome-title {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 50%, #00b894 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-subtitle { font-size: 22px; color: #2d3436; font-weight: 600; }
+        .dark-mode .welcome-subtitle { color: #dfe6e9; }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 4px solid white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .dark-mode .menu-item { background: rgba(45,52,54,0.95); }
+        .menu-item:hover { transform: translateY(-15px) scale(1.05); box-shadow: 0 25px 60px rgba(0,0,0,0.25); }
+        .menu-item:nth-child(1) { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; }
+        .menu-item:nth-child(2) { background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); color: #2d3436; }
+        .menu-item:nth-child(3) { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; }
+        .menu-item:nth-child(4) { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); color: white; }
+        
+        .menu-icon { font-size: 80px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .menu-title { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+        .menu-description { font-size: 16px; opacity: 0.9; }
+        
+        .inner-screen { display: none; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: 3px solid white;
+            margin-bottom: 25px;
+        }
+        
+        .dark-mode .card { background: rgba(45,52,54,0.95); color: #fff; }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        .dark-mode .game-card { background: linear-gradient(135deg, rgba(45,52,54,0.95), rgba(45,52,54,0.85)); }
+        .game-card:hover { transform: translateY(-10px) rotate(2deg); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .game-icon { font-size: 70px; margin-bottom: 15px; }
+        .game-title { font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+        
+        .challenge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            border-radius: 20px;
+            padding: 28px;
+            color: white;
+            margin-bottom: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .challenge:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(255,107,107,0.4); }
+        .challenge:nth-child(2) { background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); }
+        .challenge:nth-child(3) { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); }
+        .challenge:nth-child(4) { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); }
+        .challenge.completed { opacity: 0.5; }
+        
+        .challenge-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+        .challenge-title { font-size: 22px; font-weight: bold; }
+        .challenge-stars { font-size: 28px; }
+        .challenge-description { font-size: 15px; margin-bottom: 18px; opacity: 0.95; }
+        .challenge-category {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .challenge-btn {
+            background: white;
+            color: #2d3436;
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        .challenge.completed .challenge-btn { opacity: 0.5; cursor: not-allowed; }
+        
+        .story-card {
+            background: linear-gradient(135deg, #a29bfe 0%, #fd79a8 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .story-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(162,155,254,0.4); }
+        .story-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+        .story-value {
+            font-size: 14px;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .story-preview { font-size: 15px; opacity: 0.95; line-height: 1.6; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show { display: flex; }
+        
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            max-width: 500px;
+            animation: pop 0.5s ease;
+        }
+        
+        .dark-mode .modal-content { background: #2d3436; color: white; }
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        
+        .modal-icon { font-size: 100px; margin-bottom: 20px; }
+        .modal-title { font-size: 36px; font-weight: bold; margin-bottom: 15px; color: #fd79a8; }
+        .modal-text { font-size: 18px; margin-bottom: 30px; line-height: 1.8; }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🌟</span>
+                <span id="app-title">مهاراتي</span>
+            </div>
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="toggleLanguage()">
+                    <span id="lang-btn">English</span>
+                </button>
+                <button class="btn" onclick="toggleDarkMode()">🌙</button>
+            </div>
+        </div>
+
+        <div id="home-screen" class="home-screen">
+            <div class="welcome-section">
+                <div class="welcome-title" id="welcome-title">مرحباً بك! 🌈</div>
+                <div class="welcome-subtitle" id="welcome-subtitle">اختر ما تريد أن تتعلمه اليوم</div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showScreen('games')">
+                    <div class="menu-icon">🎮</div>
+                    <div class="menu-title" id="menu1">ألعاب تفاعلية</div>
+                    <div class="menu-description" id="menu1-desc">العب وتعلم مهارات جديدة</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('daily')">
+                    <div class="menu-icon">⭐</div>
+                    <div class="menu-title" id="menu2">مهارة اليوم</div>
+                    <div class="menu-description" id="menu2-desc">تحدي يومي ممتع</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('weekly')">
+                    <div class="menu-icon">🏆</div>
+                    <div class="menu-title" id="menu3">تحدي الأسبوع</div>
+                    <div class="menu-description" id="menu3-desc">مهمة أسبوعية مميزة</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('stories')">
+                    <div class="menu-icon">📚</div>
+                    <div class="menu-title" id="menu4">قصص وقيم</div>
+                    <div class="menu-description" id="menu4-desc">تعلم القيم من القصص</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="games-screen" class="inner-screen">
+            <button class="btn back-btn" onclick="showScreen('home')">← <span id="back1">رجوع</span></button>
+            <div class="card">
+                <div class="card-title"><span>🎮</span><span id="games-title">الألعاب التفاعلية</span></div>
+                <div class="games-grid">
+                    <div class="game-card" onclick="showModal('game',0)">
+                        <div class="game-icon">🧩</div>
+                        <div class="game-title" id="game1">لعبة الترتيب</div>
+                    </div>
+                    <div class="game-card" onclick="showModal('game',1)">
+                        <div class="game-icon">🎨</div>
+                        <div class="game-title" id="game2">التلوين الإبداعي</div>
+                    </div>
+                    <div class="game-card" onclick="showModal('game',2)">
+                        <div class="game-icon">🔢</div>
+                        <div class="game-title" id="game3">لعبة الأرقام</div>
+                    </div>
+                    <div class="game-card" onclick="showModal('game',3)">
+                        <div class="game-icon">💭</div>
+                        <div class="game-title" id="game4">تحدي الذاكرة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="daily-screen" class="inner-screen">
+            <button class="btn back-btn" onclick="showScreen('home')">← <span id="back2">رجوع</span></button>
+            <div class="card">
+                <div class="card-title"><span>⭐</span><span id="daily-title">مهارة اليوم</span></div>
+                <div id="daily-challenges"></div>
+            </div>
+        </div>
+
+        <div id="weekly-screen" class="inner-screen">
+            <button class="btn back-btn" onclick="showScreen('home')">← <span id="back3">رجوع</span></button>
+            <div class="card">
+                <div class="card-title"><span>🏆</span><span id="weekly-title">تحدي الأسبوع</span></div>
+                <div id="weekly-challenges"></div>
+            </div>
+        </div>
+
+        <div id="stories-screen" class="inner-screen">
+            <button class="btn back-btn" onclick="showScreen('home')">← <span id="back4">رجوع</span></button>
+            <div class="card">
+                <div class="card-title"><span>📚</span><span id="stories-title">قصص وقيم</span></div>
+                <div id="stories-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <div class="modal-title" id="modal-title">عنوان</div>
+            <div class="modal-text" id="modal-text">نص</div>
+            <button class="btn" onclick="closeModal()"><span id="modal-btn">رائع!</span></button>
+        </div>
+    </div>
+
+    <script>
+        let lang = 'ar';
+        let done = [];
+
+        const dailyAR = [
+            {id:1, t:'رتب سريرك', d:'ابدأ يومك بترتيب سريرك', c:'🛏️ نظافة', s:3},
+            {id:2, t:'ساعد في المطبخ', d:'ساعد أهلك في تحضير الطعام', c:'🤝 مساعدة', s:4},
+            {id:3, t:'اقرأ 15 دقيقة', d:'اقرأ كتاباً مفيداً', c:'📚 تعلم', s:3}
+        ];
+        const dailyEN = [
+            {id:1, t:'Make Bed', d:'Start day by making bed', c:'🛏️ Clean', s:3},
+            {id:2, t:'Help Kitchen', d:'Help family prepare food', c:'🤝 Help', s:4},
+            {id:3, t:'Read 15min', d:'Read useful book', c:'📚 Learn', s:3}
+        ];
+        const weeklyAR = [
+            {id:4, t:'أسبوع النظافة', d:'حافظ على نظافة غرفتك كل يوم', c:'🧹 تنظيم', s:10},
+            {id:5, t:'قارئ الأسبوع', d:'اقرأ 3 كتب خلال الأسبوع', c:'📖 قراءة', s:15}
+        ];
+        const weeklyEN = [
+            {id:4, t:'Clean Week', d:'Keep room clean daily', c:'🧹 Organize', s:10},
+            {id:5, t:'Reader Week', d:'Read 3 books this week', c:'📖 Reading', s:15}
+        ];
+        const storiesAR = [
+            {t:'🌟 الصدق منجاة', v:'الصدق', p:'قصة عن طفل صادق نجا من مشكلة كبيرة...'},
+            {t:'💪 التعاون قوة', v:'التعاون', p:'كيف ساعد الأصدقاء بعضهم...'},
+            {t:'❤️ احترم الكبير', v:'الاحترام', p:'طفل يتعلم أهمية احترام والديه...'}
+        ];
+        const storiesEN = [
+            {t:'🌟 Honesty Saves', v:'Honesty', p:'Story about honest child...'},
+            {t:'💪 Teamwork Power', v:'Teamwork', p:'How friends helped each other...'},
+            {t:'❤️ Respect Elders', v:'Respect', p:'Child learns respect importance...'}
+        ];
+
+        function showScreen(s) {
+            document.querySelectorAll('.home-screen, .inner-screen').forEach(x => x.style.display = 'none');
+            if(s==='home') document.getElementById('home-screen').style.display='block';
+            else if(s==='games') document.getElementById('games-screen').style.display='block';
+            else if(s==='daily') { document.getElementById('daily-screen').style.display='block'; renderChallenges('daily'); }
+            else if(s==='weekly') { document.getElementById('weekly-screen').style.display='block'; renderChallenges('weekly'); }
+            else if(s==='stories') { document.getElementById('stories-screen').style.display='block'; renderStories(); }
+        }
+
+        function renderChallenges(type) {
+            const cont = document.getElementById(type+'-challenges');
+            const chs = type==='daily' ? (lang==='ar'?dailyAR:dailyEN) : (lang==='ar'?weeklyAR:weeklyEN);
+            cont.innerHTML = '';
+            chs.forEach(ch => {
+                const isDone = done.includes(ch.id);
+                cont.innerHTML += `<div class="challenge ${isDone?'completed':''}" onclick="complete(${ch.id})">
+                    <div class="challenge-category">${ch.c}</div>
+                    <div class="challenge-header">
+                        <div class="challenge-title">${ch.t}</div>
+                        <div class="challenge-stars">${'⭐'.repeat(ch.s)}</div>
+                    </div>
+                    <div class="challenge-description">${ch.d}</div>
+                    <button class="challenge-btn" ${isDone?'disabled':''}>
+                        ${isDone ? (lang==='ar'?'✓ مكتمل':'✓ Done') : (lang==='ar'?'✨ خلصت!':'✨ Complete!')}
+                    </button>
+                </div>`;
+            });
+        }
+
+        function renderStories() {
+            const cont = document.getElementById('stories-container');
+            const sts = lang==='ar'?storiesAR:storiesEN;
+            cont.innerHTML = '';
+            sts.forEach((st,i) => {
+                cont.innerHTML += `<div class="story-card" onclick="showModal('story',${i})">
+                    <div class="story-title">${st.t}</div>
+                    <div class="story-value">${st.v}</div>
+                    <div class="story-preview">${st.p}</div>
+                </div>`;
+            });
+        }
+
+        function complete(id) {
+            if(!done.includes(id)) {
+                done.push(id);
+                showModal('complete',id);
+                renderChallenges('daily');
+                renderChallenges('weekly');
+            }
+        }
+
+        function showModal(type,idx) {
+            const m = document.getElementById('modal');
+            const icon = document.getElementById('modal-icon');
+            const title = document.getElementById('modal-title');
+            const text = document.getElementById('modal-text');
+            
+            if(type==='game') {
+                const games = lang==='ar'?['لعبة الترتيب','التلوين الإبداعي','لعبة الأرقام','تحدي الذاكرة']:['Sorting Game','Creative Coloring','Numbers Game','Memory Challenge'];
+                icon.textContent='🎮';
+                title.textContent=games[idx];
+                text.textContent=lang==='ar'?'اللعبة قريباً! استمتع بباقي الأنشطة 🎨':'Game coming soon! Enjoy other activities 🎨';
+            } else if(type==='story') {
+                const sts = lang==='ar'?storiesAR:storiesEN;
+                icon.textContent='📖';
+                title.textContent=sts[idx].t;
+                text.textContent=lang==='ar'?'القصة الكاملة قريباً! تابع معنا القصص الرائعة 🌟':'Full story coming soon! Follow our amazing stories 🌟';
+            } else if(type==='complete') {
+                icon.textContent='🎉';
+                title.textContent=lang==='ar'?'أحسنت!':'Well Done!';
+                text.textContent=lang==='ar'?'لقد أكملت التحدي! استمر في التقدم 💪':'Challenge completed! Keep progressing 💪';
+            }
+            m.classList.add('show');
+        }
+
+        function closeModal() { document.getElementById('modal').classList.remove('show'); }
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+        
+        function toggleLanguage() {
+            lang = lang==='ar'?'en':'ar';
+            document.body.dir = lang==='ar'?'rtl':'ltr';
+            
+            if(lang==='ar') {
+                document.getElementById('app-title').textContent='مهاراتي';
+                document.getElementById('lang-btn').textContent='English';
+                document.getElementById('welcome-title').textContent='مرحباً بك! 🌈';
+                document.getElementById('welcome-subtitle').textContent='اختر ما تريد أن تتعلمه اليوم';
+                document.getElementById('menu1').textContent='ألعاب تفاعلية';
+                document.getElementById('menu1-desc').textContent='العب وتعلم مهارات جديدة';
+                document.getElementById('menu2').textContent='مهارة اليوم';
+                document.getElementById('menu2-desc').textContent='تحدي يومي ممتع';
+                document.getElementById('menu3').textContent='تحدي الأسبوع';
+                document.getElementById('menu3-desc').textContent='مهمة أسبوعية مميزة';
+                document.getElementById('menu4').textContent='قصص وقيم';
+                document.getElementById('menu4-desc').textContent='تعلم القيم من القصص';
+                document.getElementById('games-title').textContent='الألعاب التفاعلية';
+                document.getElementById('daily-title').textContent='مهارة اليوم';
+                document.getElementById('weekly-title').textContent='تحدي الأسبوع';
+                document.getElementById('stories-title').textContent='قصص وقيم';
+                document.getElementById('game1').textContent='لعبة الترتيب';
+                document.getElementById('game2').textContent='التلوين الإبداعي';
+                document.getElementById('game3').textContent='لعبة الأرقام';
+                document.getElementById('game4').textContent='تحدي الذاكرة';
+                document.getElementById('back1').textContent='رجوع';
+                document.getElementById('back2').textContent='رجوع';
+                document.getElementById('back3').textContent='رجوع';
+                document.getElementById('back4').textContent='رجوع';
+                document.getElementById('modal-btn').textContent='رائع!';
+            } else {
+                document.getElementById('app-title').textContent='My Skills';
+                document.getElementById('lang-btn').textContent='العربية';
+                document.getElementById('welcome-title').textContent='Welcome! 🌈';
+                document.getElementById('welcome-subtitle').textContent='Choose what to learn today';
+                document.getElementById('menu1').textContent='Interactive Games';
+                document.getElementById('menu1-desc').textContent='Play and learn new skills';
+                document.getElementById('menu2').textContent='Daily Skill';
+                document.getElementById('menu2-desc').textContent='Fun daily challenge';
+                document.getElementById('menu3').textContent='Week Challenge';
+                document.getElementById('menu3-desc').textContent='Special weekly mission';
+                document.getElementById('menu4').textContent='Stories & Values';
+                document.getElementById('menu4-desc').textContent='Learn values from stories';
+                document.getElementById('games-title').textContent='Interactive Games';
+                document.getElementById('daily-title').textContent='Daily Skill';
+                document.getElementById('weekly-title').textContent='Week Challenge';
+                document.getElementById('stories-title').textContent='Stories & Values';
+                document.getElementById('game1').textContent='Sorting Game';
+                document.getElementById('game2').textContent='Creative Coloring';
+                document.getElementById('game3').textContent='Numbers Game';
+                document.getElementById('game4').textContent='Memory Challenge';
+                document.getElementById('back1').textContent='Back';
+                document.getElementById('back2').textContent='Back';
+                document.getElementById('back3').textContent='Back';
+                document.getElementById('back4').textContent='Back';
+                document.getElementById('modal-btn').textContent='Awesome!';
+            }
+        }
+    </script>
+</body>
+</html>
